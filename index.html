@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CEI Construction Inspection - Daily Diary</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 1.5rem;
+      line-height: 1.4;
+    }
+
+    h1, h2, h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    form {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    fieldset {
+      border: 1px solid #ccc;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    legend {
+      font-weight: bold;
+      padding: 0 0.5rem;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      min-width: 150px;
+      flex: 1;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-bottom: 0.25rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    textarea,
+    select {
+      padding: 0.35rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.35rem 0.4rem;
+      font-size: 0.85rem;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #f5f5f5;
+      text-align: left;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .checkbox-group, .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .checkbox-group label,
+    .radio-group label {
+      font-weight: normal;
+    }
+
+    .submit-row {
+      text-align: right;
+      margin-top: 1.5rem;
+    }
+
+    button[type="submit"] {
+      padding: 0.5rem 1.25rem;
+      font-size: 1rem;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      background-color: #004a99;
+      color: white;
+    }
+
+    button[type="reset"] {
+      padding: 0.5rem 1.25rem;
+      font-size: 1rem;
+      border-radius: 4px;
+      border: 1px solid #999;
+      background-color: #f5f5f5;
+      margin-right: 0.5rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>CEI Construction Inspection – Daily Diary</h1>
+
+  <!--
+    TODO for Power Automate:
+    - Replace the form "action" with your Power Automate HTTP endpoint URL.
+    - Keep "method" as POST.
+  -->
+  <form id="dailyDiaryForm" method="post" action="">
+    <!-- HEADER INFO (matches “Daily Report (front)” header row) -->
+    <fieldset>
+      <legend>General Information</legend>
+      <div class="row">
+        <div class="field">
+          <label for="contractNo">Contract No.</label>
+          <input type="text" id="contractNo" name="contractNo" required />
+        </div>
+        <div class="field">
+          <label for="tipNumber">T.I.P. Number</label>
+          <input type="text" id="tipNumber" name="tipNumber" required />
+        </div>
+        <div class="field">
+          <label for="inspectorName">Inspector</label>
+          <input type="text" id="inspectorName" name="inspectorName" required />
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="dayOfWeek">Day</label>
+          <input type="text" id="dayOfWeek" name="dayOfWeek" placeholder="Mon, Tue, etc." />
+        </div>
+        <div class="field">
+          <label for="reportDate">Date</label>
+          <input type="date" id="reportDate" name="reportDate" required />
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- WEATHER (High/Low, AM/PM Conditions) -->
+    <fieldset>
+      <legend>Weather</legend>
+      <div class="row">
+        <div class="field">
+          <label for="highTemp">High Temp</label>
+          <input type="number" id="highTemp" name="highTemp" step="0.1" />
+        </div>
+        <div class="field">
+          <label for="lowTemp">Low Temp</label>
+          <input type="number" id="lowTemp" name="lowTemp" step="0.1" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="amConditions">AM Conditions</label>
+          <textarea id="amConditions" name="amConditions"></textarea>
+        </div>
+        <div class="field">
+          <label for="pmConditions">PM Conditions</label>
+          <textarea id="pmConditions" name="pmConditions"></textarea>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- EFFECTS OF WEATHER ON ITEMS OF WORK TABLE -->
+    <fieldset>
+      <legend>Effects of Weather on Items of Work</legend>
+      <p style="font-size: 0.85rem; margin-bottom: 0.5rem;">
+        For each item, select the appropriate impact and add any remarks.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Items of Work</th>
+            <th class="center">No Effect All Day</th>
+            <th class="center">Affected &lt; 50% of Work Day</th>
+            <th class="center">Affected &gt; 50% of Work Day</th>
+            <th class="center">No Work All Day</th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- You can duplicate/remove rows as needed -->
+          <tr>
+            <td>
+              <input type="text" name="itemWork_1_description" />
+            </td>
+            <td class="center">
+              <input type="radio" name="itemWork_1_effect" value="noEffect" />
+            </td>
+            <td class="center">
+              <input type="radio" name="itemWork_1_effect" value="lessThan50" />
+            </td>
+            <td class="center">
+              <input type="radio" name="itemWork_1_effect" value="moreThan50" />
+            </td>
+            <td class="center">
+              <input type="radio" name="itemWork_1_effect" value="noWork" />
+            </td>
+            <td>
+              <input type="text" name="itemWork_1_remarks" />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <input type="text" name="itemWork_2_description" />
+            </td>
+            <td class="center">
+              <input type="radio" name="itemWork_2_effect" value="noEffect" />
+            </td>
+            <td class="center">
+              <input type="radio" name="itemWork_2_effect" value="lessThan50" />
+            </td>
+            <td class="center">
+              <input type="radio" name="itemWork_2_effect" value="moreThan50" />
+            </td>
+            <td class="center">
+              <input type="radio" name="itemWork_2_effect" value="noWork" />
+            </td>
+            <td>
+              <input type="text" name="itemWork_2_remarks" />
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <input type="text" name="itemWork_3_description" />
+            </td>
+            <td class="center">
+              <input type="radio" name="itemWork_3_effect" value="noEffect" />
+            </td>
+            <td class="center">
+              <input type="radio" name="itemWork_3_effect" value="lessThan50" />
+            </td>
+            <td class="center">
+              <input type="radio" name="itemWork_3_effect" value="moreThan50" />
+            </td>
+            <td class="center">
+              <input type="radio" name="itemWork_3_effect" value="noWork" />
+            </td>
+            <td>
+              <input type="text" name="itemWork_3_remarks" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </fieldset>
+
+    <!-- ACCIDENTS / VISITORS / ENGINEERING STAFF -->
+    <fieldset>
+      <legend>Safety & Personnel</legend>
+
+      <!-- Accidents -->
+      <div class="row">
+        <div class="field">
+          <label>Accidents (Check One)</label>
+          <div class="radio-group">
+            <label>
+              <input type="radio" name="accidentsOccurred" value="no" /> None
+            </label>
+            <label>
+              <input type="radio" name="accidentsOccurred" value="yes" /> Yes
+            </label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="accidentReportDate">If Yes, Accident Report Dated</label>
+          <input type="date" id="accidentReportDate" name="accidentReportDate" />
+        </div>
+      </div>
+
+      <!-- Visitors -->
+      <div class="row">
+        <div class="field">
+          <label for="visitors">Visitors</label>
+          <textarea id="visitors" name="visitors"
+            placeholder="Names, titles, purpose, etc."></textarea>
+        </div>
+        <div class="field">
+          <label for="engineeringStaff">Engineering Staff</label>
+          <textarea id="engineeringStaff" name="engineeringStaff"
+            placeholder="Names, roles, etc."></textarea>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- CONTRACTOR(S) AND PERSONNEL -->
+    <fieldset>
+      <legend>Contractor(s) and Personnel</legend>
+      <p style="font-size: 0.85rem; margin-bottom: 0.5rem;">
+        Record quantities and hours for superintendent, foremen, operators, and laborers.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Contractor / Utility</th>
+            <th colspan="2" class="center">Supt</th>
+            <th colspan="2" class="center">Foreman</th>
+            <th colspan="2" class="center">Operators</th>
+            <th colspan="2" class="center">Laborers</th>
+          </tr>
+          <tr>
+            <th></th>
+            <th></th>
+            <th class="center">#</th>
+            <th class="center">Hrs</th>
+            <th class="center">#</th>
+            <th class="center">Hrs</th>
+            <th class="center">#</th>
+            <th class="center">Hrs</th>
+            <th class="center">#</th>
+            <th class="center">Hrs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Row 1: Prime -->
+          <tr>
+            <td>1.</td>
+            <td>
+              <input type="text" name="contractor_1_name" value="Prime" />
+            </td>
+            <td><input type="number" name="contractor_1_supt_count" min="0" step="1" /></td>
+            <td><input type="number" name="contractor_1_supt_hours" min="0" step="0.1" /></td>
+            <td><input type="number" name="contractor_1_foreman_count" min="0" step="1" /></td>
+            <td><input type="number" name="contractor_1_foreman_hours" min="0" step="0.1" /></td>
+            <td><input type="number" name="contractor_1_operators_count" min="0" step="1" /></td>
+            <td><input type="number" name="contractor_1_operators_hours" min="0" step="0.1" /></td>
+            <td><input type="number" name="contractor_1_laborers_count" min="0" step="1" /></td>
+            <td><input type="number" name="contractor_1_laborers_hours" min="0" step="0.1" /></td>
+          </tr>
+          <!-- Row 2: Sub/Utility -->
+          <tr>
+            <td>2.</td>
+            <td>
+              <input type="text" name="contractor_2_name" value="Sub/Utility" />
+            </td>
+            <td><input type="number" name="contractor_2_supt_count" min="0" step="1" /></td>
+            <td><input type="number" name="contractor_2_supt_hours" min="0" step="0.1" /></td>
+            <td><input type="number" name="contractor_2_foreman_count" min="0" step="1" /></td>
+            <td><input type="number" name="contractor_2_foreman_hours" min="0" step="0.1" /></td>
+            <td><input type="number" name="contractor_2_operators_count" min="0" step="1" /></td>
+            <td><input type="number" name="contractor_2_operators_hours" min="0" step="0.1" /></td>
+            <td><input type="number" name="contractor_2_laborers_count" min="0" step="1" /></td>
+            <td><input type="number" name="contractor_2_laborers_hours" min="0" step="0.1" /></td>
+          </tr>
+          <!-- Row 3: Sub/Utility -->
+          <tr>
+            <td>3.</td>
+            <td>
+              <input type="text" name="contractor_3_name" value="Sub/Utility" />
+            </td>
+            <td><input type="number" name="contractor_3_supt_count" min="0" step="1" /></td>
+            <td><input type="number" name="contractor_3_supt_hours" min="0" step="0.1" /></td>
+            <td><input type="number" name="contractor_3_foreman_count" min="0" step="1" /></td>
+            <td><input type="number" name="contractor_3_foreman_hours" min="0" step="0.1" /></td>
+            <td><input type="number" name="contractor_3_operators_count" min="0" step="1" /></td>
+            <td><input type="number" name="contractor_3_operators_hours" min="0" step="0.1" /></td>
+            <td><input type="number" name="contractor_3_laborers_count" min="0" step="1" /></td>
+            <td><input type="number" name="contractor_3_laborers_hours" min="0" step="0.1" /></td>
+          </tr>
+        </tbody>
+      </table>
+    </fieldset>
+
+    <!-- CONTRACTOR(S) EQUIPMENT (ACTIVE OR IDLE) -->
+    <fieldset>
+      <legend>Contractor(s) Equipment (Active or Idle)</legend>
+      <table>
+        <thead>
+          <tr>
+            <th>Contr/Sub No.</th>
+            <th>Description</th>
+            <th class="center">Number of Pieces</th>
+            <th class="center">Number Used</th>
+            <th class="center">Total Hours Used</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Add or remove rows as needed -->
+          <tr>
+            <td><input type="text" name="equip_1_contractorNo" /></td>
+            <td><input type="text" name="equip_1_description" /></td>
+            <td><input type="number" name="equip_1_numPieces" min="0" step="1" /></td>
+            <td><input type="number" name="equip_1_numUsed" min="0" step="1" /></td>
+            <td><input type="number" name="equip_1_hoursUsed" min="0" step="0.1" /></td>
+          </tr>
+          <tr>
+            <td><input type="text" name="equip_2_contractorNo" /></td>
+            <td><input type="text" name="equip_2_description" /></td>
+            <td><input type="number" name="equip_2_numPieces" min="0" step="1" /></td>
+            <td><input type="number" name="equip_2_numUsed" min="0" step="1" /></td>
+            <td><input type="number" name="equip_2_hoursUsed" min="0" step="0.1" /></td>
+          </tr>
+          <tr>
+            <td><input type="text" name="equip_3_contractorNo" /></td>
+            <td><input type="text" name="equip_3_description" /></td>
+            <td><input type="number" name="equip_3_numPieces" min="0" step="1" /></td>
+            <td><input type="number" name="equip_3_numUsed" min="0" step="1" /></td>
+            <td><input type="number" name="equip_3_hoursUsed" min="0" step="0.1" /></td>
+          </tr>
+        </tbody>
+      </table>
+    </fieldset>
+
+    <!-- BACK SIDE: DETAILS OF DAILY OPERATIONS, ETC. -->
+    <fieldset>
+      <legend>Details of Daily Operations</legend>
+      <div class="field">
+        <label for="dailyOperationsDetails">Details of Daily Operations</label>
+        <textarea id="dailyOperationsDetails" name="dailyOperationsDetails"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Inspection Details</legend>
+      <div class="field">
+        <label for="inspectionDetails">Items Checked / Results / Corrective Actions</label>
+        <textarea id="inspectionDetails" name="inspectionDetails"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Traffic Control Review</legend>
+      <div class="field">
+        <label for="trafficControlReview">Traffic Control Review</label>
+        <textarea id="trafficControlReview" name="trafficControlReview"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Personal Risk &amp; Hazards (Inspection Staff Only)</legend>
+      <div class="field">
+        <label for="personalRiskHazards">
+          Personal Risk &amp; Hazards Assessment
+        </label>
+        <textarea id="personalRiskHazards" name="personalRiskHazards"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Operational Risk Management Controls</legend>
+      <p style="font-size: 0.85rem; margin-bottom: 0.5rem;">
+        Check all that apply or indicate "N/A".
+      </p>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="orm_hardHat" /> Hard Hat</label>
+        <label><input type="checkbox" name="orm_safetyVest" /> Safety Vest</label>
+        <label><input type="checkbox" name="orm_steelToedShoes" /> Steel Toed Shoes</label>
+        <label><input type="checkbox" name="orm_liftingBackSafety" /> Lifting / Back Safety</label>
+        <label><input type="checkbox" name="orm_earProtection" /> Ear Protection</label>
+        <label><input type="checkbox" name="orm_eyeProtection" /> Eye Protection</label>
+        <label><input type="checkbox" name="orm_safeParking" /> Safe Parking</label>
+        <label><input type="checkbox" name="orm_backupAlarmSpotter" /> Backup Alarm / Spotter</label>
+        <label><input type="checkbox" name="orm_fallProtection" /> Fall Protection</label>
+        <label><input type="checkbox" name="orm_trenchingShoring" /> Trenching / Shoring</label>
+        <label><input type="checkbox" name="orm_confinedSpace" /> Confined Space</label>
+        <label><input type="checkbox" name="orm_craneSwingArea" /> Crane Swing Area</label>
+      </div>
+      <div class="field" style="margin-top: 0.75rem;">
+        <label for="otherControls">Other Controls / Reassessment</label>
+        <textarea id="otherControls" name="otherControls"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Inspector Confirmation</legend>
+      <div class="row">
+        <div class="field">
+          <label for="inspectorSignature">Inspector's Signature (typed)</label>
+          <input type="text" id="inspectorSignature" name="inspectorSignature" />
+        </div>
+        <div class="field">
+          <label for="signatureDate">Signature Date</label>
+          <input type="date" id="signatureDate" name="signatureDate" />
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="submit-row">
+      <button type="reset">Reset</button>
+      <button type="submit">Submit</button>
+    </div>
+  </form>
+</body>
+</html>
